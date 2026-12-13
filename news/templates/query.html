@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Query di base
+{% endblock title %}
+
+{% block content %}
+    <h1>Risultati Query di base</h1>
+
+    <h2>1. Articoli di giornalisti con cognome Rossi</h2>
+    <ul>
+        {% for a in articoli_cognome %}
+            <li>{{ a.titolo }} ({{ a.giornalista }})</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>2. Numero totale di articoli</h2>
+    <p>{{ numero_totale_articoli }}</p>
+
+    <h2>3. Numero di articoli del giornalista (id=1: {{ giornalista_1 }})</h2>
+    <p>{{ numero_articoli_giornalista_1 }}</p>
+
+    <h2>4. Articoli ordinati per visualizzazioni (decrescente)</h2>
+    <ul>
+        {% for a in articoli_ordinati %}
+            <li>{{ a.titolo }} — {{ a.visualizzazioni }} visualizzazioni</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>5. Articoli senza visualizzazioni</h2>
+    <ul>
+        {% for a in articoli_senza_visualizzazioni %}
+            <li>{{ a.titolo }}</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>6. Articolo più visualizzato</h2>
+    <p>
+        {% if articolo_piu_visualizzato %}
+            {{ articolo_piu_visualizzato.titolo }} ({{ articolo_piu_visualizzato.visualizzazioni }} visualizzazioni)
+        {% else %}
+            Nessun articolo presente.
+        {% endif %}
+    </p>
+
+    <h2>7. Giornalisti nati dopo il 01/01/1990</h2>
+    <ul>
+        {% for g in giornalisti_data %}
+            <li>{{ g }} ({{ g.anno_di_nascita }})</li>
+        {% empty %}
+            <li>Nessun giornalista trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>8. Articoli pubblicati il 01/01/2023</h2>
+    <ul>
+        {% for a in articoli_del_giorno %}
+            <li>{{ a.titolo }}</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>9. Articoli pubblicati nel 2023</h2>
+    <ul>
+        {% for a in articoli_periodo %}
+            <li>{{ a.titolo }} ({{ a.data }})</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>10. Articoli scritti da giornalisti nati prima del 1980</h2>
+    <ul>
+        {% for a in articoli_giornalisti %}
+            <li>{{ a.titolo }} — {{ a.giornalista }}</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>11. Giornalista più giovane (in base a order_by('anno_di_nascita'))</h2>
+    <p>{{ giornalista_giovane|default:"Nessun giornalista presente." }}</p>
+
+    <h2>12. Giornalista più anziano (in base a order_by('-anno_di_nascita'))</h2>
+    <p>{{ giornalista_anziano|default:"Nessun giornalista presente." }}</p>
+
+    <h2>13. Ultimi 5 articoli pubblicati</h2>
+    <ul>
+        {% for a in ultimi %}
+            <li>{{ a.titolo }} ({{ a.data }})</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>14. Articoli con almeno 100 visualizzazioni</h2>
+    <ul>
+        {% for a in articoli_minime_visualizzazioni %}
+            <li>{{ a.titolo }} ({{ a.visualizzazioni }})</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>15. Articoli con "importante" nel titolo</h2>
+    <ul>
+        {% for a in articoli_parola %}
+            <li>{{ a.titolo }}</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+{% endblock content %}[cite: 8]
