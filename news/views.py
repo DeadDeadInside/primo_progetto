@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from .models import Articolo, Giornalista
 from django.http import HttpResponse
 
@@ -47,3 +47,17 @@ def articoloDetailView(request, pk):
     articolo = get_object_or_404(Articolo, pk=pk)
     context = {"articolo": articolo}
     return render(request, "articolo_detail.html", context)
+
+def listaArticoli(request, pk=None):
+    if pk is None:
+        articoli = Articolo.objects.all()
+        tutti_gli_articoli = True
+    else:
+        articoli = Articolo.objects.filter(giornalista_id=pk)
+        tutti_gli_articoli = False
+
+    context = {
+        "articoli": articoli,
+        "tutti_gli_articoli": tutti_gli_articoli,
+    }
+    return render(request, "lista_articoli.html", context)

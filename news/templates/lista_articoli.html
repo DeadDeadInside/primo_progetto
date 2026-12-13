@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if tutti_gli_articoli %}
+        Tutti gli Articoli
+    {% else %}
+        Articoli di un giornalista
+    {% endif %}
+{% endblock title %}
+
+{% block content %}
+    {% if tutti_gli_articoli %}
+        <h1>Tutti gli Articoli:</h1>
+    {% else %}
+        <h1>Articoli di un giornalista:</h1>
+    {% endif %}
+
+    {% for articolo in articoli %}
+        <div>
+            <p>
+                <strong>Titolo:</strong>
+                <a href="{% url 'news:articolo_detail' articolo.pk %}">{{ articolo.titolo }}</a>
+            </p>
+            <p><strong>Contenuto:</strong> {{ articolo.contenuto }}</p>
+            <p><strong>Autore:</strong> {{ articolo.giornalista }}</p>
+        </div>
+        <hr>
+    {% empty %}
+        <p>Nessun articolo trovato.</p>
+    {% endfor %}
+{% endblock content %}

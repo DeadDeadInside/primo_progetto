@@ -23,6 +23,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include("prima_app.urls", namespace="prima_app")),
     path('', include("seconda_app.urls", namespace="seconda_app")),
-    path('', include("news.urls", namespace="news")),
+    path('news/', include("news.urls", namespace="news")),
     path('', index_root, name='index_root')
 ]
