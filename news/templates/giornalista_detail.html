@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dettagli giornalista - {{ giornalista }}
+{% endblock title %}
+
+{% block content %}
+    <h2>Dettagli del giornalista:</h2>
+    <h3>{{ giornalista.cognome }} {{ giornalista.nome }}</h3>
+    {% if giornalista.anno_di_nascita %}
+        <p>nato il {{ giornalista.anno_di_nascita|date:"d F Y" }}</p>
+    {% endif %}
+
+    <h4>Tutti i suoi articoli e visualizzazioni</h4>
+    <ul>
+        {% for articolo in articoli %}
+            <li>
+                <strong>Titolo:</strong>
+                <a href="{% url 'news:articolo_detail' articolo.id %}">{{ articolo.titolo }}</a>
+                - Numero di visualizzazioni: {{ articolo.visualizzazioni }}
+            </li>
+        {% empty %}
+            <li>Questo giornalista non ha ancora articoli.</li>
+        {% endfor %}
+    </ul>
+{% endblock content %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Index News
+{% endblock title %}
+
+{% block content %}
+    <h1>Sezione News</h1>
+    <ol>
+        <li><a href="{% url 'news:homepage_news' %}">Homepage News</a></li>
+        <li><a href="{% url 'news:lista_articoli' %}">Tutti gli articoli</a></li>
+        <li><a href="{% url 'news:query_base' %}">Query di base</a></li>
+        <li><a href="{% url 'index_root' %}">Index Root</a></li>
+    </ol>
+{% endblock content %}

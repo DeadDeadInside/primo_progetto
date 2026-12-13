@@ -40,9 +40,8 @@ def home(request):
     giornalisti = Giornalista.objects.all()
 
     context = {"articoli": articoli, "giornalisti": giornalisti}
-    print(context)
 
-    return render(request, "homepage.html", context)
+    return render(request, "homepage_news.html", context)
 
 def articoloDetailView(request, pk):
     # articolo = Articolo.objects.get(pk=pk)
@@ -63,6 +62,15 @@ def listaArticoli(request, pk=None):
         "tutti_gli_articoli": tutti_gli_articoli,
     }
     return render(request, "lista_articoli.html", context)
+
+def giornalistaDetailView(request, pk):
+    giornalista = get_object_or_404(Giornalista, pk=pk)
+    articoli = Articolo.objects.filter(giornalista=giornalista)
+    context = {"giornalista": giornalista, "articoli": articoli}
+    return render(request, "giornalista_detail.html", context)
+
+def indexNews(request):
+    return render(request, "index_news.html")
 
 def queryBase(request):
     # 1. Tutti gli articoli scritti da giornalisti di un certo cognome
