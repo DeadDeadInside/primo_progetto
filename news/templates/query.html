@@ -117,4 +117,60 @@
             <li>Nessun articolo trovato.</li>
         {% endfor %}
     </ul>
+
+    <h2>16. Articoli pubblicati a gennaio 2023</h2>
+    <ul>
+        {% for a in articoli_mese_anno %}
+            <li>{{ a.titolo }} ({{ a.data }})</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>17. Giornalisti con almeno un articolo con &ge; 100 visualizzazioni</h2>
+    <ul>
+        {% for g in giornalisti_con_articoli_popolari %}
+            <li>{{ g }}</li>
+        {% empty %}
+            <li>Nessun giornalista trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>18. Condizione AND</h2>
+    <p>
+        Seleziona gli articoli scritti da giornalisti nati dopo il {{ data_rif }}
+        <strong>e</strong> con almeno {{ visualizzazioni_rif }} visualizzazioni.
+    </p>
+    <ul>
+        {% for a in articoli_con_and %}
+            <li>{{ a.titolo }} — {{ a.giornalista }} ({{ a.visualizzazioni }} visualizzazioni)</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>19. Condizione OR</h2>
+    <p>
+        Seleziona gli articoli scritti da giornalisti nati dopo il {{ data_rif }}
+        <strong>oppure</strong> con al massimo {{ visualizzazioni_rif }} visualizzazioni.
+    </p>
+    <ul>
+        {% for a in articoli_con_or %}
+            <li>{{ a.titolo }} — {{ a.giornalista }} ({{ a.visualizzazioni }} visualizzazioni)</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>20. Condizione NOT</h2>
+    <p>
+        Seleziona gli articoli escludendo quelli scritti da giornalisti nati prima del {{ data_rif }}.
+    </p>
+    <ul>
+        {% for a in articoli_con_not %}
+            <li>{{ a.titolo }} — {{ a.giornalista }}</li>
+        {% empty %}
+            <li>Nessun articolo trovato.</li>
+        {% endfor %}
+    </ul>
 {% endblock content %}[cite: 8]

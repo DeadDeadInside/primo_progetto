@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404
 from .models import Articolo, Giornalista
 from django.http import HttpResponse
+from django.db.models import Q
 import datetime
 
 """ def home(request):
@@ -113,6 +114,41 @@ def queryBase(request):
     # 15. Tutti gli articoli che contengono una parola nel titolo (case-insensitive)
     articoli_parola = Articolo.objects.filter(titolo__icontains="importante")
 
+    # #16 Articoli pubblicati in un certo mese di un anno specifico (gennaio 2023)
+    # Nota: se il campo 'data' ha auto_now=True, per modificare manualmente la data
+    # va rimosso auto_now=True da models.py, eseguito makemigrations e migrate
+    articoli_mese_anno = Articolo.objects.filter(data__month=1, data__year=2023)
+
+    # #17 Giornalisti con almeno un articolo con almeno 100 visualizzazioni
+    # Usa la relazione inversa 'articoli' (related_name="articoli") e .distinct() per evitare duplicati
+    giornalisti_con_articoli_popolari = Giornalista.objects.filter(
+        articoli__visualizzazioni__gte=100
+    ).distinct()
+
+    # Variabili di supporto per le condizioni composte (#18, #19, #20)
+    data = datetime.date(1990, 1, 1)
+    visualizzazioni = 50
+
+    # #18 AND: articoli scritti da giornalisti nati dopo il 01/01/1990
+    # E che hanno almeno 50 visualizzazioni (entrambe le condizioni devono essere vere)
+    articoli_con_and = Articolo.objects.filter(
+        giornalista__anno_di_nascita__gt=data,
+        visualizzazioni__gte=visualizzazioni,
+    )
+
+    # #19 OR: articoli scritti da giornalisti nati dopo il 01/01/1990
+    # OPPURE che hanno al massimo 50 visualizzazioni (basta che sia vera almeno una condizione)
+    articoli_con_or = Articolo.objects.filter(
+        Q(giornalista__anno_di_nascita__gt=data)
+        | Q(visualizzazioni__lte=visualizzazioni)
+    )
+
+    # #20 NOT (~): esclude gli articoli scritti da giornalisti nati prima del 01/01/1990
+    # (seleziona quindi quelli scritti da giornalisti nati dal 01/01/1990 in poi, o senza data)
+    articoli_con_not = Articolo.objects.filter(~Q(giornalista__anno_di_nascita__lt=data))
+    # Alternativa equivalente con .exclude(): esclude direttamente i record con giornalista nato prima del 01/01/1990
+    # articoli_con_not = Articolo.objects.exclude(giornalista__anno_di_nascita__lt=data)
+
     context = {
         "articoli_cognome": articoli_cognome,
         "numero_totale_articoli": numero_totale_articoli,
@@ -131,5 +167,12 @@ def queryBase(request):
         "ultimi": ultimi,
         "articoli_minime_visualizzazioni": articoli_minime_visualizzazioni,
         "articoli_parola": articoli_parola,
+        "articoli_mese_anno": articoli_mese_anno,
+        "giornalisti_con_articoli_popolari": giornalisti_con_articoli_popolari,
+        "data_rif": data,
+        "visualizzazioni_rif": visualizzazioni,
+        "articoli_con_and": articoli_con_and,
+        "articoli_con_or": articoli_con_or,
+        "articoli_con_not": articoli_con_not,
     }
     return render(request, "query.html", context)
