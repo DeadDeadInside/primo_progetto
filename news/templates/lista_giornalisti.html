@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ block.super }} | Lista Giornalisti
+{% endblock title %}
+
+{% block content %}
+    <h1>Tutti i Giornalisti:</h1>
+
+    {% for giornalista in giornalisti %}
+        <p>
+            <strong>Nome:</strong> 
+            <a href="{% url 'news:giornalista_detail' giornalista.id %}">{{ giornalista.nome }}</a>
+        </p>
+        <p>
+            <strong>Cognome:</strong> {{ giornalista.cognome }}
+        </p>
+        <hr>
+    {% empty %}
+        <p>Nessun giornalista disponibile.</p>
+    {% endfor %}
+{% endblock content %}

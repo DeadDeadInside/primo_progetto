@@ -34,9 +34,9 @@
             Seconda App
             </a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <a class="dropdown-item" href="{% url 'seconda_app:es_if' %}">If</a>
-            <a class="dropdown-item" href="{% url 'seconda_app:if_else_elif' %}">If/Else/elif</a>
-            <a class="dropdown-item" href="{% url 'seconda_app:es_for' %}">For</a>
+            <a class="dropdown-item" href="{% url 'seconda_app:if' %}">If</a>
+            <a class="dropdown-item" href="{% url 'seconda_app:if_else_elif' %}">If/Else/Elif</a>
+            <a class="dropdown-item" href="{% url 'seconda_app:for' %}">For</a>
             </div>
         </li>
         <li class="nav-item dropdown">
@@ -46,6 +46,7 @@
             <div class="dropdown-menu" aria-labelledby="navbarDropdownNews">
             <a class="dropdown-item" href="{% url 'news:homepage_news' %}">Home news</a>
             <a class="dropdown-item" href="{% url 'news:lista_articoli' %}">Articoli</a>
+            <a class="dropdown-item" href="{% url 'news:lista_giornalisti' %}">Giornalisti</a>
             <a class="dropdown-item" href="{% url 'news:query_base' %}">Query varie</a>
             </div>
         </li>

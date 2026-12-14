@@ -1,0 +1,13 @@
+{% extends 'base.html'%}
+
+{% block title %} {{ block.super }} | Index Seconda App{% endblock title %} 
+
+{% block content %}
+    <h1>Sezione Seconda App</h1>
+    <ol>
+        <li><a href="{% url 'seconda_app:if'%}">If</a></li>
+        <li><a href="{% url 'seconda_app:if_else_elif'%}">If/Else/Elif</a></li>
+        <li><a href="{% url 'seconda_app:for'%}">For</a></li>
+        <li><a href="/">Index Root</a></li>
+    </ol>
+{% endblock content %}

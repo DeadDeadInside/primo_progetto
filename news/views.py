@@ -42,7 +42,12 @@ def home(request):
     context = {"articoli": articoli, "giornalisti": giornalisti}
 
     return render(request, "homepage_news.html", context)
-
+    
+def listaGiornalisti(request):
+    giornalisti = Giornalista.objects.all()
+    context = {"giornalisti": giornalisti}
+    return render(request, "lista_giornalisti.html", context)
+    
 def articoloDetailView(request, pk):
     # articolo = Articolo.objects.get(pk=pk)
     articolo = get_object_or_404(Articolo, pk=pk)
