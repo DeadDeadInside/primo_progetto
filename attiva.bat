@@ -1,1 +1,1 @@
-C:\Users\5Ci\Documents\django\env\Scripts\activate
+C:\Users\seb20\Documents\Django\env\Scripts\activate

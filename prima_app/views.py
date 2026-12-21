@@ -15,7 +15,7 @@ def variabili(request):
     return render(request, "prima_app/variabili.html", context)
 
 def index(request):
-    return render(request, "prima_app/index.html")
+    return render(request, "prima_app/index_prima_app.html")
 
 def chisiamo(request):
     return render(request, "prima_app/chisiamo.html")
