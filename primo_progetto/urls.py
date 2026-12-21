@@ -21,9 +21,10 @@ from primo_progetto.views import index_root
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include("prima_app.urls", namespace="prima_app")),
-    path('', include("seconda_app.urls", namespace="seconda_app")),
+    path('prima_app/', include("prima_app.urls", namespace="prima_app")),
+    path('seconda_app/', include("seconda_app.urls", namespace="seconda_app")),
     path('news/', include("news.urls", namespace="news")),
-    path('', include("prova_pratica_1_C.urls", namespace="prova_pratica_1_C")),
+    path('prova_pratica/', include("prova_pratica_1_C.urls", namespace="prova_pratica_1_C")),
+    path('contatti/', include("forms_app.urls", namespace="forms_app")),
     path('', index_root, name='index_root')
 ]

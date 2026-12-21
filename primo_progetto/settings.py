@@ -42,7 +42,7 @@ INSTALLED_APPS = [
     'seconda_app',
     'news',
     'prova_pratica_1_C',
-
+    'forms_app',
 ]
 
 MIDDLEWARE = [
@@ -64,7 +64,8 @@ TEMPLATES = [
                  os.path.join(BASE_DIR, 'prima_app/templates/prima_app'),
                  os.path.join(BASE_DIR, 'seconda_app/templates/seconda_app'),
                  os.path.join(BASE_DIR, 'news/templates/news'),
-                 os.path.join(BASE_DIR, 'prova_pratica_1_C/templates/prova_pratica_1_C')],
+                 os.path.join(BASE_DIR, 'prova_pratica_1_C/templates/prova_pratica_1_C'),
+                 os.path.join(BASE_DIR, 'forms_app/templates/forms_app')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
