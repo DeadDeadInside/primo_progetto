@@ -1,6 +1,5 @@
 from django.shortcuts import render
 
-# Create your views here.
 def homepage(request):
     return render(request, "prima_app/homepage.html")
 
@@ -11,7 +10,11 @@ def lista(request):
     return render(request, "prima_app/lista.html")
 
 def variabili(request):
-    context = { 'var1': 10, 'var2' : 'ciao', 'var3' : '123 hello world'}
+    context = {
+        "var1": 10,
+        "var2": "ciao",
+        "var3": "123 hello world",
+    }
     return render(request, "prima_app/variabili.html", context)
 
 def index(request):
@@ -19,6 +22,3 @@ def index(request):
 
 def chisiamo(request):
     return render(request, "prima_app/chisiamo.html")
-
-def welcome(request):
-    return render(request, "prima_app/welcome.html")
