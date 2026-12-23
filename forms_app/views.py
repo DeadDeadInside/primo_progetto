@@ -8,12 +8,13 @@ def contatti(request):
         form = FormContatto(request.POST)
 
         if form.is_valid():
+            print("Salvo il contatto nel database")
             nuovo_contatto = form.save()
-            print("Il Form è Valido!")
-            print("NOME: ", nuovo_contatto.nome)
-            print("COGNOME: ", nuovo_contatto.cognome)
-            print("EMAIL: ", nuovo_contatto.email)
-            print("CONTENUTO: ", nuovo_contatto.contenuto)
+            print("new_post: ", nuovo_contatto)
+            print(nuovo_contatto.nome)
+            print(nuovo_contatto.cognome)
+            print(nuovo_contatto.email)
+            print(nuovo_contatto.contenuto)
 
             return HttpResponse("<h1>Grazie per averci contattato!</h1>")
     else:
